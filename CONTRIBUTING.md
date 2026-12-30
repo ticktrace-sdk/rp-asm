@@ -7,15 +7,11 @@ If you're new and looking for somewhere to start, look at the [open issues label
 
 ## Before you submit code
 
-ticktrace is dual-licensed (AGPL-3.0-or-later + commercial). For Amken LLC to be able to ship contributions under both licenses, every PR needs a sign-off from its author. We use a lightweight **CLA + DCO** model:
+ticktrace is [MIT licensed](LICENSE), and contributions are accepted under the same license. You keep your copyright, and there is no contributor agreement to sign.
 
-1. **DCO sign-off on every commit.** Add `Signed-off-by: Your Name <your@email>` as the last line of every commit message. `git commit -s` adds this automatically. This is the [Developer Certificate of Origin](https://developercertificate.org/) and certifies you wrote the code (or have permission to contribute it).
+**Sign off every commit.** Add `Signed-off-by: Your Name <your@email>` as the last line of every commit message. `git commit -s` adds this automatically. This is the [Developer Certificate of Origin](https://developercertificate.org/) and certifies you wrote the code (or have permission to contribute it).
 
-2. **CLA for non-trivial contributions.** If your PR is more than a typo fix or a docstring edit (roughly: anything that adds or changes code in `src/`, `examples/`, `tools/`, or `tests/`), we'll ask you to sign a one-page Contributor License Agreement before merging. The CLA grants Amken LLC the right to also distribute your contribution under the commercial license. It does **not** transfer your copyright — you retain that. Read it at <https://www.ticktrace.io/cla/>; signing is by an affirmative statement on the PR thread (instructions at the bottom of the CLA).
-
-Trivial fixes (typos, broken links, comment clarifications) only need the DCO sign-off, not the CLA.
-
-If either requirement is a blocker for you, open an issue describing the contribution and we'll figure out a workable path together.
+If you adapt code from another project, say so in the PR and add its notice to [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 
 ## How to add a peripheral driver
@@ -94,7 +90,7 @@ Bugs against the test pyramid (T1/T2/T3 false-pass or false-fail) are especially
 
 ## Code style
 
-- **Every source file starts with the SPDX + copyright header from [`SOURCE-HEADER-TEMPLATE.md`](SOURCE-HEADER-TEMPLATE.md)**, using the variant that matches the file type (C-family, assembly, or `#`-comment). The `SPDX-License-Identifier: AGPL-3.0-or-later` line is mandatory and must not be modified or reformatted — license scanners parse it literally.
+- **Every source file starts with the SPDX + copyright header from [`SOURCE-HEADER-TEMPLATE.md`](SOURCE-HEADER-TEMPLATE.md)**, using the variant that matches the file type (C-family, assembly, or `#`-comment). The `SPDX-License-Identifier: MIT` line is mandatory and must not be modified or reformatted — license scanners parse it literally.
 - `@` for line comments (ARM convention), `/* ... */` for multi-line block comments at file top.
 - Column-aligned argument-convention comments: see the public-API block at the top of `src/uart.S`.
 - 4-space indentation in `.S` files; no tabs.
@@ -113,7 +109,6 @@ Bugs against the test pyramid (T1/T2/T3 false-pass or false-fail) are especially
 3. PR title is imperative and specific (`Add I2C eeprom driver`, not `i2c stuff`).
 4. PR description references the issue if one exists, lists what hardware you tested on (the board variant + any external parts), attaches hardware-verification proof for driver / example PRs as required above, and notes any deviations from the conventions in this file with a reason.
 5. CI must be green before review.
-6. We'll send the CLA link after first review if the PR is non-trivial.
 
 Expect a turnaround of a few business days for a first response. If we haven't replied in a week, ping the PR thread.
 
@@ -121,7 +116,6 @@ Expect a turnaround of a few business days for a first response. If we haven't r
 ## Where to ask
 
 - For technical questions about how the SDK works: open a [discussion](https://github.com/ticktrace-sdk/rp-asm/discussions).
-- For commercial-license / partnership questions: <licensing@ticktrace.io>.
 - For bugs and feature requests: open an [issue](https://github.com/ticktrace-sdk/rp-asm/issues).
 
 Thanks for reading this far. The bar is high because the project's whole pitch is "every byte is a line you can read" — contributions that uphold that pitch are what keep the SDK worth shipping.
