@@ -37,26 +37,26 @@
     .global  _vectors
 _vectors:
     .word _stack_top            @  0  Initial SP
-    .word _reset + 1            @  1  Reset (Thumb bit set)
-    .word _halt  + 1            @  2  NMI
-    .word _halt  + 1            @  3  HardFault
-    .word _halt  + 1            @  4  MemManage
-    .word _halt  + 1            @  5  BusFault
-    .word _halt  + 1            @  6  UsageFault
-    .word _halt  + 1            @  7  SecureFault
+    .word _reset            @  1  Reset (.thumb_func sets the Thumb bit)
+    .word _halt            @  2  NMI
+    .word _halt            @  3  HardFault
+    .word _halt            @  4  MemManage
+    .word _halt            @  5  BusFault
+    .word _halt            @  6  UsageFault
+    .word _halt            @  7  SecureFault
     .word 0                     @  8  reserved
     .word 0                     @  9  reserved
     .word 0                     @ 10  reserved
-    .word _halt  + 1            @ 11  SVCall
-    .word _halt  + 1            @ 12  DebugMon
+    .word _halt            @ 11  SVCall
+    .word _halt            @ 12  DebugMon
     .word 0                     @ 13  reserved
-    .word _halt  + 1            @ 14  PendSV
-    .word _halt  + 1            @ 15  SysTick
+    .word _halt            @ 14  PendSV
+    .word _halt            @ 15  SysTick
     @ External IRQs 0..51 (RP2350 datasheet sec 3.2).  Default-handler =
     @ _halt so a stray IRQ parks the core instead of executing garbage.
     @ Callers wire real handlers via nvic_install_handler.
     .rept 52
-    .word _halt + 1
+    .word _halt
     .endr
 
 @ ----------------------------------------------------------------------------

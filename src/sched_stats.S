@@ -125,14 +125,14 @@ _task_tramp_\id:
     .section .rodata.tramp_table, "a"
     .align 2
 tramp_table:
-    .word _task_tramp_0 + 1
-    .word _task_tramp_1 + 1
-    .word _task_tramp_2 + 1
-    .word _task_tramp_3 + 1
-    .word _task_tramp_4 + 1
-    .word _task_tramp_5 + 1
-    .word _task_tramp_6 + 1
-    .word _task_tramp_7 + 1
+    .word _task_tramp_0
+    .word _task_tramp_1
+    .word _task_tramp_2
+    .word _task_tramp_3
+    .word _task_tramp_4
+    .word _task_tramp_5
+    .word _task_tramp_6
+    .word _task_tramp_7
 
 @ ----------------------------------------------------------------------------
 @ task_create_traced(id, fn, prio)
