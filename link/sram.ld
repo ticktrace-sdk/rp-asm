@@ -68,6 +68,9 @@ SECTIONS
 
     .bss (NOLOAD) : ALIGN(4)
     {
+        /* Live vector table: _reset fills it before main, so it must sit
+         * outside [__bss_start__, __bss_end__), which _c_runtime_init zeroes. */
+        *(.bss._ram_vectors)
         _sbss = .;
         __bss_start__ = .;          /* C-runtime alias */
         *(.bss*)

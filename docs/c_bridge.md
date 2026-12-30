@@ -82,6 +82,10 @@ _c_runtime_init:
 2:  bx      lr
 ```
 
+The linker scripts place `_ram_vectors` just below `__bss_start__`, so the
+vector table that `_reset` installed survives this call. A custom linker
+script must do the same.
+
 That's it. No `.data` copy (we're SRAM-resident, .data is loaded by the
 UF2 bootrom directly into RAM). No `__libc_init_array` (we don't
 support C++ constructors). No newlib initialisation. If you need those,

@@ -123,7 +123,7 @@ MEMORY:    sram.ld -> SRAM at 0x20000000
            Currently empty in the SDK; the LMA-in-flash hookup is
            ready for when it isn't.
 
-.bss   :   SRAM, NOLOAD.  Contains _ram_vectors.
+.bss   :   SRAM, NOLOAD.  Contains _ram_vectors (below __bss_start__).
 
 _stack_top = end of SRAM - 4.
 ```

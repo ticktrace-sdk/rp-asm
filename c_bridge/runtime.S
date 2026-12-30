@@ -8,7 +8,9 @@
 @   _c_runtime_init       Called by the user's main (or a wrapper) before
 @                         dropping into the first C function.  Zeroes
 @                         .bss using the linker symbols __bss_start__ and
-@                         __bss_end__ (defined in link/sram.ld).
+@                         __bss_end__ (defined in link/*.ld).  The live
+@                         vector table (_ram_vectors) sits just below
+@                         __bss_start__, so it is left intact.
 @
 @ AAPCS-clean: clobbers r0-r3, returns via bx lr.
 @ =============================================================================

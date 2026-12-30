@@ -179,3 +179,78 @@ def test_c_runtime_init_zeroes_bss(fixture_elf):
     out = bytes(sim.uc.mem_read(bss_start, span))
     assert out == b"\x00" * span, \
         f"_c_runtime_init left non-zero bytes: {out[:16]}..."
+
+
+# The SDK's own linker scripts put _ram_vectors in the .bss output section.
+# _reset fills that table and points VTOR at it before main runs, so
+# _c_runtime_init must not touch it.
+
+VECTORS_SIZE = 68 * 4
+
+_MAIN_S = """
+    .syntax unified
+    .cpu    cortex-m33
+    .thumb
+    .section .text.main, "ax"
+    .thumb_func
+    .global main
+main:
+    bl      _c_runtime_init
+    .thumb_func
+    .global after_init
+after_init:
+    ldr     r0, =counter
+    b       after_init
+    .section .bss.counter, "aw", %nobits
+    .align  2
+    .global counter
+counter:
+    .space  4
+"""
+
+
+def _link_with_startup(tmp_path, ld_script):
+    main_s = tmp_path / "main.S"
+    main_s.write_text(_MAIN_S)
+    objs = []
+    for src in ("src/startup.S", "c_bridge/runtime.S", str(main_s)):
+        obj = str(tmp_path / (os.path.basename(src) + ".o"))
+        subprocess.check_call(
+            ["arm-none-eabi-as", "-mcpu=cortex-m33", "-mthumb",
+             "-mimplicit-it=always", "-I", "include", "-o", obj, src],
+            cwd=REPO)
+        objs.append(obj)
+    elf = str(tmp_path / "app.elf")
+    subprocess.check_call(
+        ["arm-none-eabi-ld", "-T", os.path.join("link", ld_script),
+         "-nostdlib", "--gc-sections", "-o", elf, *objs], cwd=REPO)
+    return elf
+
+
+@pytest.mark.parametrize("ld_script", [
+    "sram.ld", "flash.ld", "app_at_0x10008000.ld", "app_at_0x10080000.ld"])
+def test_ram_vectors_outside_zeroed_range(tmp_path, ld_script):
+    elf = _link_with_startup(tmp_path, ld_script)
+    out = subprocess.check_output(["arm-none-eabi-nm", elf], text=True)
+    syms = {f[2]: int(f[0], 16)
+            for f in map(str.split, out.splitlines()) if len(f) == 3}
+    vectors = syms["_ram_vectors"]
+    assert vectors % 512 == 0, "VTOR needs a 512-byte aligned table"
+    assert vectors + VECTORS_SIZE <= syms["__bss_start__"]
+    assert syms["__bss_start__"] <= syms["counter"] < syms["__bss_end__"]
+
+
+def test_c_runtime_init_preserves_ram_vectors(tmp_path):
+    """Boot from _reset with dirty SRAM: .bss is cleared, vectors survive."""
+    sim = RP2350Sim()
+    sim.load_elf(_link_with_startup(tmp_path, "sram.ld"))
+    sim.mock_resets_done()
+    vectors = sim.symbol("_ram_vectors")
+    end = sim.symbol("__bss_end__")
+    sim.uc.mem_write(vectors, b"\xDE" * (end - vectors))
+    sim.uc.emu_start(sim._initial_pc | 1, sim.symbol("after_init"),
+                     count=100_000)
+    assert sim.uc.reg_read(UC_ARM_REG_PC) & ~1 == sim.symbol("after_init")
+    assert sim.uc.mem_read(vectors, VECTORS_SIZE) == \
+        sim.uc.mem_read(SRAM_BASE, VECTORS_SIZE)
+    assert sim.peek32(sim.symbol("counter")) == 0
