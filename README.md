@@ -17,11 +17,7 @@ docker run --rm -v "$PWD":/workspace ghcr.io/ticktrace-sdk/sdk:slim
 
 UF2s land in `./build/`. Drag `build/blinky.uf2` onto the BOOTSEL drive to flash.
 
-For a GUI, download [ticktrace Studio](https://github.com/ticktrace-sdk/ticktrace-studio/releases). It bundles the toolchain and flashes the Pico for you in one click.
-
-![ticktrace Studio: pick an example, build, flash the Pico, see the binary land at 5 KB of SRAM in 20 seconds without a terminal](docs/images/studio-demo.gif)
-
-[www.ticktrace.io](https://www.ticktrace.io) · [Studio](https://github.com/ticktrace-sdk/ticktrace-studio) · [Docs](docs/)
+[www.ticktrace.io](https://www.ticktrace.io) · [Docs](docs/)
 
 ## What blinky looks like
 
@@ -117,14 +113,6 @@ make pydeps   # one-time: create .venv and install test dependencies
 make          # builds blinky.uf2 + all examples
 make test     # run emulator tests
 ```
-
-### GUI (any platform)
-
-[ticktrace Studio](https://github.com/ticktrace-sdk/ticktrace-studio/releases) is a one-download GUI that handles the toolchain, builds, and flashes the Pico for you. Pick a recipe from the catalog, click **Build & Flash**, done.
-
-![ticktrace Studio: examples catalog, board autodetect, one-click Build and Flash](docs/images/studio-examples.png)
-
-Studio first-launches and asks if you want a managed toolchain. If you say yes, it downloads a [5.6 MB minimal binutils build](https://github.com/ticktrace-sdk/binutils-arm-none-eabi) into `~/.ticktrace/toolchain/`. No compiler, no `newlib`, just the binutils the SDK actually uses.
 
 ## Flash
 
