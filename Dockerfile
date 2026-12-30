@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Amken LLC <https://www.amken.us>
 #
 # ticktrace SDK container image. Two stages:

@@ -1,10 +1,9 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 #
 # Copyright (C) 2026 Amken LLC <https://www.amken.us>
 #
 # This file is part of the ticktrace Assembly SDK.
-# Licensed under AGPL-3.0-or-later; commercial license available.
-# See LICENSE and COMMERCIAL-LICENSE.md in the root of this repository.
+# Licensed under the MIT License. See LICENSE in the root of this repository.
 
 """T1: PWM driver trace assertions for src/pwm.S (M3-D).
 
