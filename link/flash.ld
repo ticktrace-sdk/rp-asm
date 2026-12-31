@@ -32,7 +32,7 @@ SECTIONS
     .text 0x10000000 : ALIGN(4)
     {
         KEEP(*(.vectors))
-        . = 0x180;                      /* park IMAGE_DEF past 68-entry vectors */
+        . = ALIGN(0x80);                /* 0x180: IMAGE_DEF follows the 68-entry vectors */
         KEEP(*(.image_def))
         *(.text._reset)
         *(.text.main)
